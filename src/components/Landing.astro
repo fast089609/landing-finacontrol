@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import FeaturesSection from "./FeaturesSection.astro";
+import ScreensShowcase from "./ScreensShowcase.astro";
+import TechSection from "./TechSection.astro";
+import DownloadSection from "./DownloadSection.astro";
+import Footer from "./Footer.astro";
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<BaseLayout lang={lang}>
+	<Header lang={lang} />
+	<main>
+		<Hero lang={lang} />
+		<FeaturesSection lang={lang} />
+		<ScreensShowcase lang={lang} />
+		<TechSection lang={lang} />
+		<DownloadSection lang={lang} />
+	</main>
+	<Footer lang={lang} />
+</BaseLayout>

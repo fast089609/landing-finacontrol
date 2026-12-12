@@ -1,17 +1,39 @@
 ---
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+	es: {
+		eyebrow: "La app",
+		title: "Diseñada para verse tan clara como se siente",
+		lead: "Vista previa conceptual de la interfaz — próximamente con capturas reales de la app.",
+		labels: ["Inicio", "Reportes", "Préstamos"],
+	},
+	en: {
+		eyebrow: "The app",
+		title: "Designed to look as clear as it feels",
+		lead: "A conceptual preview of the interface — real app screenshots coming soon.",
+		labels: ["Home", "Reports", "Loans"],
+	},
+}[lang];
+
 const screens = [
 	{
-		label: "Inicio",
+		label: T.labels[0],
 		gradient: "from-primary/30 via-primary/5 to-transparent",
 		mock: "summary",
 	},
 	{
-		label: "Reportes",
+		label: T.labels[1],
 		gradient: "from-income/30 via-income/5 to-transparent",
 		mock: "chart",
 	},
 	{
-		label: "Préstamos",
+		label: T.labels[2],
 		gradient: "from-expense/25 via-expense/5 to-transparent",
 		mock: "list",
 	},
@@ -20,9 +42,9 @@ const screens = [
 
 <section id="app" class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
 	<div class="reveal mx-auto mb-16 max-w-2xl text-center">
-		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">La app</span>
-		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Diseñada para verse tan clara como se siente</h2>
-		<p class="mt-4 text-text-secondary">Vista previa conceptual de la interfaz — próximamente con capturas reales de la app.</p>
+		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">{T.eyebrow}</span>
+		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">{T.title}</h2>
+		<p class="mt-4 text-text-secondary">{T.lead}</p>
 	</div>
 
 	<div class="grid grid-cols-1 gap-8 md:grid-cols-3">

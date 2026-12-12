@@ -1,5 +1,30 @@
 ---
 import { PLATFORM_ICONS } from "../lib/platform-icons";
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+	es: {
+		iconAlt: "Ícono de FinaControl",
+		h1a: "Tus finanzas,",
+		h1b: "bajo control total.",
+		lead: "FinaControl centraliza cuentas, monedas, presupuestos, préstamos y reportes visuales en una sola app rápida y privada — sin depender de la nube.",
+		cta: "Descargar FinaControl",
+		cta2: "Ver funciones",
+	},
+	en: {
+		iconAlt: "FinaControl icon",
+		h1a: "Your finances,",
+		h1b: "fully under control.",
+		lead: "FinaControl brings accounts, currencies, budgets, loans and visual reports together in a single fast, private app — no cloud required.",
+		cta: "Download FinaControl",
+		cta2: "See features",
+	},
+}[lang];
 
 const platforms = [
 	{ name: "Android", icon: "android" },
@@ -28,7 +53,7 @@ const platforms = [
 		<div class="reveal mb-8 [transition-delay:80ms]">
 			<img
 				src="/assets/icon-192.png"
-				alt="Ícono de FinaControl"
+				alt={T.iconAlt}
 				width="96"
 				height="96"
 				class="animate-float mx-auto size-24 rounded-3xl shadow-[0_20px_60px_-15px_rgba(124,92,252,0.5)] md:size-28"
@@ -36,15 +61,14 @@ const platforms = [
 		</div>
 
 		<h1 class="reveal font-display text-4xl font-bold leading-[1.05] tracking-tight [transition-delay:140ms] md:text-6xl lg:text-7xl">
-			Tus finanzas,
+			{T.h1a}
 			<span class="block bg-gradient-to-r from-primary via-secondary to-income bg-clip-text text-transparent">
-				bajo control total.
+				{T.h1b}
 			</span>
 		</h1>
 
 		<p class="reveal mt-6 max-w-2xl text-balance text-lg text-text-secondary [transition-delay:200ms] md:text-xl">
-			FinaControl centraliza cuentas, monedas, presupuestos, préstamos y reportes visuales
-			en una sola app rápida y privada — sin depender de la nube.
+			{T.lead}
 		</p>
 
 		<div class="reveal mt-10 flex flex-col items-center gap-4 [transition-delay:260ms] sm:flex-row">
@@ -52,7 +76,7 @@ const platforms = [
 				href="#descargas"
 				class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-primary px-7 py-3.5 text-base font-semibold text-white transition hover:shadow-[0_0_36px_-6px_var(--primary)]"
 			>
-				Descargar FinaControl
+				{T.cta}
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition group-hover:translate-y-0.5">
 					<path d="M12 5v14M19 12l-7 7-7-7" />
 				</svg>
@@ -61,7 +85,7 @@ const platforms = [
 				href="#funciones"
 				class="inline-flex items-center gap-2 rounded-full border border-surface-border bg-surface/60 px-7 py-3.5 text-base font-semibold text-text-primary backdrop-blur-xl transition hover:border-primary/50"
 			>
-				Ver funciones
+				{T.cta2}
 			</a>
 		</div>
 

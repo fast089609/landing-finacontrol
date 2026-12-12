@@ -1,19 +1,32 @@
 ---
 import "../styles/global.css";
 
+import { allLangs, homePath, ogLocales, type Lang } from "../i18n";
+
 interface Props {
-	title?: string;
-	description?: string;
+	lang: Lang;
 }
 
-const {
-	title = "FinaControl — Control financiero multiplataforma",
-	description = "FinaControl: la app de finanzas personales para cuentas, monedas, préstamos y reportes visuales. Disponible para Android y Linux.",
-} = Astro.props;
+const { lang } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const META = {
+	es: {
+		title: "FinaControl — Control financiero multiplataforma",
+		description: "FinaControl: la app de finanzas personales para cuentas, monedas, préstamos y reportes visuales. Disponible para Android y Linux.",
+		ogImageAlt: "Logo de FinaControl junto al nombre de la app sobre un fondo oscuro con acentos violeta y verde",
+	},
+	en: {
+		title: "FinaControl — Cross-platform personal finance",
+		description: "FinaControl: the personal finance app for accounts, currencies, loans and visual reports. Available for Android and Linux.",
+		ogImageAlt: "FinaControl logo next to the app name on a dark background with violet and green accents",
+	},
+} as const;
+const { title, description, ogImageAlt } = META[lang];
+
+const canonicalURL = new URL(homePath(lang), Astro.site);
+const alternates = allLangs.map((l) => ({ lang: l, href: new URL(homePath(l), Astro.site).toString() }));
+const otherLocales = allLangs.filter((l) => l !== lang).map((l) => ogLocales[l]);
 const ogImageURL = new URL("/assets/og-image.png", Astro.site);
-const ogImageAlt = "Logo de FinaControl junto al nombre de la app sobre un fondo oscuro con acentos violeta y verde";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -22,6 +35,7 @@ const structuredData = {
 	description,
 	url: canonicalURL.toString(),
 	image: ogImageURL.toString(),
+	inLanguage: lang,
 	applicationCategory: "FinanceApplication",
 	operatingSystem: "Android, Linux",
 	softwareVersion: "1.2.0",
@@ -30,7 +44,7 @@ const structuredData = {
 		name: "Fabián Castro",
 		url: "https://fabiancastro.dev/",
 	},
-	downloadUrl: new URL("/#descargas", Astro.site).toString(),
+	downloadUrl: new URL(`${homePath(lang)}#descargas`, Astro.site).toString(),
 	offers: {
 		"@type": "Offer",
 		price: "0",
@@ -40,7 +54,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,6 +63,8 @@ const structuredData = {
 		<meta name="theme-color" content="#0b0d17" />
 
 		<link rel="canonical" href={canonicalURL} />
+		{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+		<link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site)} />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -63,7 +79,8 @@ const structuredData = {
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:site_name" content="FinaControl" />
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:locale" content={ogLocales[lang]} />
+		{otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
 		<meta property="og:image" content={ogImageURL} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />

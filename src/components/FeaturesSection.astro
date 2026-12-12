@@ -1,5 +1,11 @@
 ---
 import FeatureCard from "./FeatureCard.astro";
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
 
 const ICON = {
 	wallet: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-6"><path d="M21 7H5a2 2 0 00-2 2v9a2 2 0 002 2h16v-6" /><path d="M16 12h5v3h-5a1.5 1.5 0 010-3z" /><path d="M3 7V5a2 2 0 012-2h12" /></svg>`,
@@ -12,7 +18,18 @@ const ICON = {
 	moon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-6"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>`,
 };
 
-const features: { icon: string; title: string; description: string; accent: "primary" | "secondary" | "income" | "expense" | "warning" }[] = [
+const EN_TEXT = [
+	["Multiple accounts and currencies", "Manage all your accounts —cash, banks, cards— in different currencies, with automatic conversion to your main currency."],
+	["Income, expenses and transfers", "Record transactions in seconds and move money between accounts without losing track of a single cent."],
+	["Custom categories", "Organize every transaction with your own categories and icons, so you can see at a glance where your money goes."],
+	["Visual reports", "Donut and trend charts that turn your finances into decisions, not just numbers."],
+	["Loans and debts", "Track loans with a payment schedule, status (active, partial, settled) and a chart of how your debt evolves over time."],
+	["Installment purchases", "Plan and control purchases in installments without losing sight of how much you still owe each month."],
+	["Backup and restore", "Export and restore your data locally, always under your control, without relying on external servers."],
+	["Native light and dark mode", "The same polished experience, day or night, with a theme designed for both."],
+];
+
+const featuresEs: { icon: string; title: string; description: string; accent: "primary" | "secondary" | "income" | "expense" | "warning" }[] = [
 	{
 		icon: ICON.wallet,
 		title: "Cuentas y monedas múltiples",
@@ -62,13 +79,29 @@ const features: { icon: string; title: string; description: string; accent: "pri
 		accent: "warning",
 	},
 ];
+
+const features =
+	lang === "es" ? featuresEs : featuresEs.map((f, i) => ({ ...f, title: EN_TEXT[i][0], description: EN_TEXT[i][1] }));
+
+const T = {
+	es: {
+		eyebrow: "Funciones",
+		title: "Todo lo que necesitas para dominar tus finanzas",
+		lead: "Una app, un código, todas tus cuentas — construida para quienes quieren claridad, no complicaciones.",
+	},
+	en: {
+		eyebrow: "Features",
+		title: "Everything you need to master your finances",
+		lead: "One app, one codebase, all your accounts — built for people who want clarity, not complications.",
+	},
+}[lang];
 ---
 
 <section id="funciones" class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
 	<div class="reveal mx-auto mb-16 max-w-2xl text-center">
-		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">Funciones</span>
-		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Todo lo que necesitas para dominar tus finanzas</h2>
-		<p class="mt-4 text-text-secondary">Una app, un código, todas tus cuentas — construida para quienes quieren claridad, no complicaciones.</p>
+		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">{T.eyebrow}</span>
+		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">{T.title}</h2>
+		<p class="mt-4 text-text-secondary">{T.lead}</p>
 	</div>
 
 	<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

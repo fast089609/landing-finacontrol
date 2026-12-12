@@ -1,0 +1,29 @@
+---
+import { languages, homePath, allLangs, type Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<nav aria-label={lang === "es" ? "Idioma" : "Language"} class="flex items-center rounded-full border border-surface-border bg-surface/60 p-1 text-xs backdrop-blur-xl">
+	{
+		allLangs.map((code) => (
+			<a
+				href={homePath(code)}
+				hreflang={code}
+				lang={code}
+				aria-current={code === lang ? "true" : undefined}
+				title={languages[code]}
+				class:list={[
+					"rounded-full px-2.5 py-1.5 font-semibold uppercase tracking-wider transition",
+					code === lang ? "bg-primary text-white" : "text-text-secondary hover:text-text-primary",
+				]}
+			>
+				<span aria-hidden="true">{code}</span>
+				<span class="sr-only">{languages[code]}</span>
+			</a>
+		))
+	}
+</nav>

@@ -1,5 +1,8 @@
 ---
+import type { Lang } from "../i18n";
+
 interface Props {
+	lang: Lang;
 	name: string;
 	icon: string;
 	format: string;
@@ -9,7 +12,11 @@ interface Props {
 	delay?: number;
 }
 
-const { name, icon, format, size, href, active, delay = 0 } = Astro.props;
+const { name, icon, format, size, href, active, delay = 0, lang } = Astro.props;
+const T = {
+	es: { soon: "Próximamente", download: "Descargar", unavailable: "No disponible" },
+	en: { soon: "Coming soon", download: "Download", unavailable: "Not available" },
+}[lang];
 ---
 
 <div
@@ -24,7 +31,7 @@ const { name, icon, format, size, href, active, delay = 0 } = Astro.props;
 	{
 		!active && (
 			<span class="absolute right-4 top-4 rounded-full bg-warning/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-warning">
-				Próximamente
+				{T.soon}
 			</span>
 		)
 	}
@@ -54,14 +61,14 @@ const { name, icon, format, size, href, active, delay = 0 } = Astro.props;
 					<path d="M12 3v12M19 10l-7 7-7-7" />
 					<path d="M5 21h14" />
 				</svg>
-				Descargar
+				{T.download}
 			</a>
 		) : (
 			<span
 				aria-disabled="true"
 				class="mt-6 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-surface-border px-5 py-2.5 text-sm font-semibold text-text-disabled"
 			>
-				No disponible
+				{T.unavailable}
 			</span>
 		)
 	}

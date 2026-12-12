@@ -1,6 +1,29 @@
 ---
 import DownloadTile from "./DownloadTile.astro";
 import { PLATFORM_ICONS } from "../lib/platform-icons";
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+	es: {
+		deb: "Paquete .deb", msi: "Instalador .msi", dmg: "Imagen .dmg",
+		eyebrow: "Descargas",
+		title: "Llévate FinaControl a tu dispositivo",
+		lead: "v1.2.0 — Android y Linux disponibles hoy. Windows y macOS, muy pronto.",
+		note: 'El APK se firma con clave de depuración para distribución directa; habilita "orígenes desconocidos" al instalar en Android.',
+	},
+	en: {
+		deb: ".deb package", msi: ".msi installer", dmg: ".dmg image",
+		eyebrow: "Downloads",
+		title: "Get FinaControl on your device",
+		lead: "v1.2.0 — Android and Linux available today. Windows and macOS, coming soon.",
+		note: 'The APK is signed with a debug key for direct distribution; enable "unknown sources" when installing on Android.',
+	},
+}[lang];
 
 const tiles = [
 	{
@@ -14,7 +37,7 @@ const tiles = [
 	{
 		name: "Linux",
 		icon: PLATFORM_ICONS.linux,
-		format: "Paquete .deb",
+		format: T.deb,
 		size: "9 MB",
 		href: "/downloads/finacontrol_1.2.0_amd64.deb",
 		active: true,
@@ -22,13 +45,13 @@ const tiles = [
 	{
 		name: "Windows",
 		icon: PLATFORM_ICONS.windows,
-		format: "Instalador .msi",
+		format: T.msi,
 		active: false,
 	},
 	{
 		name: "macOS",
 		icon: PLATFORM_ICONS.apple,
-		format: "Imagen .dmg",
+		format: T.dmg,
 		active: false,
 	},
 ];
@@ -36,9 +59,9 @@ const tiles = [
 
 <section id="descargas" class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
 	<div class="reveal mx-auto mb-16 max-w-2xl text-center">
-		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">Descargas</span>
-		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Llévate FinaControl a tu dispositivo</h2>
-		<p class="mt-4 text-text-secondary">v1.2.0 — Android y Linux disponibles hoy. Windows y macOS, muy pronto.</p>
+		<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">{T.eyebrow}</span>
+		<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">{T.title}</h2>
+		<p class="mt-4 text-text-secondary">{T.lead}</p>
 	</div>
 
 	<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -52,12 +75,13 @@ const tiles = [
 					href={tile.href}
 					active={tile.active}
 					delay={i * 80}
+					lang={lang}
 				/>
 			))
 		}
 	</div>
 
 	<p class="reveal mt-10 text-center text-xs text-text-secondary">
-		El APK se firma con clave de depuración para distribución directa; habilita "orígenes desconocidos" al instalar en Android.
+		{T.note}
 	</p>
 </section>

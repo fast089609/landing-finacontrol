@@ -1,10 +1,36 @@
 ---
-const stack = [
-	{ label: "Flutter", detail: "Un solo código base compartido entre Android y escritorio" },
-	{ label: "Riverpod", detail: "Interfaz fluida y estado 100% reactivo" },
-	{ label: "Drift (SQLite)", detail: "Base de datos local, tipada y sin fricción" },
-	{ label: "Sin nube obligatoria", detail: "Tus datos viven en tu dispositivo" },
-];
+import type { Lang } from "../i18n";
+
+interface Props {
+	lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+	es: {
+		eyebrow: "Tecnología",
+		title: "Un solo código. Todas tus plataformas.",
+		lead: "FinaControl está construida con Flutter, lo que significa una única base de código compartida entre Android y escritorio — la misma experiencia, la misma velocidad, sin compromisos.",
+		stack: [
+			{ label: "Flutter", detail: "Un solo código base compartido entre Android y escritorio" },
+			{ label: "Riverpod", detail: "Interfaz fluida y estado 100% reactivo" },
+			{ label: "Drift (SQLite)", detail: "Base de datos local, tipada y sin fricción" },
+			{ label: "Sin nube obligatoria", detail: "Tus datos viven en tu dispositivo" },
+		],
+	},
+	en: {
+		eyebrow: "Technology",
+		title: "One codebase. All your platforms.",
+		lead: "FinaControl is built with Flutter, which means a single codebase shared between Android and desktop — the same experience, the same speed, no compromises.",
+		stack: [
+			{ label: "Flutter", detail: "A single codebase shared between Android and desktop" },
+			{ label: "Riverpod", detail: "A smooth UI and 100% reactive state" },
+			{ label: "Drift (SQLite)", detail: "A local, typed, frictionless database" },
+			{ label: "No cloud required", detail: "Your data lives on your device" },
+		],
+	},
+}[lang];
+const stack = T.stack;
 ---
 
 <section id="tecnologia" class="relative overflow-hidden py-24 md:py-32">
@@ -12,12 +38,10 @@ const stack = [
 
 	<div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-4 lg:grid-cols-2">
 		<div class="reveal">
-			<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">Tecnología</span>
-			<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">Un solo código. Todas tus plataformas.</h2>
+			<span class="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-secondary">{T.eyebrow}</span>
+			<h2 class="font-display text-3xl font-bold tracking-tight md:text-4xl">{T.title}</h2>
 			<p class="mt-4 max-w-lg text-text-secondary">
-				FinaControl está construida con Flutter, lo que significa
-				una única base de código compartida entre Android y escritorio — la misma experiencia,
-				la misma velocidad, sin compromisos.
+				{T.lead}
 			</p>
 
 			<ul class="mt-8 space-y-4">
