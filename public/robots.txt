@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finacontrol.fabiancastro.dev/sitemap-index.xml

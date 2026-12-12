@@ -25,6 +25,12 @@ const structuredData = {
 	applicationCategory: "FinanceApplication",
 	operatingSystem: "Android, Linux",
 	softwareVersion: "1.2.0",
+	author: {
+		"@type": "Person",
+		name: "Fabián Castro",
+		url: "https://fabiancastro.dev/",
+	},
+	downloadUrl: new URL("/#descargas", Astro.site).toString(),
 	offers: {
 		"@type": "Offer",
 		price: "0",
